@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Contact | Samuel Kwadjo Boateng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+                    colors: { ink: '#171717', accent: '#4f46e5' }
+                }
+            }
+        };
+    </script>
+<style>
+        html { scroll-behavior: smooth; }
+        .nav-menu { display:flex; align-items:center; gap:.35rem; }
+        .nav-link { border-radius:9999px; padding:.7rem 1rem; color:#525252; font-size:.875rem; font-weight:600; transition:all .2s ease; }
+        .nav-link:hover { color:#4f46e5; background:#f5f5f5; }
+        .project-tile { display:block; border:1px solid #e5e5e5; border-radius:1rem; padding:1.25rem; transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+        .project-tile:hover { transform:translateY(-4px); border-color:#a5b4fc; box-shadow:0 16px 35px -25px rgba(0,0,0,.3); }
+        .project-tile h3 { margin-top:1.5rem; font-weight:700; font-size:1.05rem; }
+        .project-tile p { margin-top:.4rem; color:#737373; font-size:.8rem; }
+        .project-number { color:#737373; font-size:.68rem; font-weight:700; letter-spacing:.15em; }
+        .project-card { overflow:hidden; border:1px solid #e5e5e5; border-radius:1.25rem; transition:transform .25s ease, box-shadow .25s ease; }
+        .project-card:hover { transform:translateY(-4px); box-shadow:0 18px 40px -28px rgba(0,0,0,.3); }
+        .project-top { min-height:220px; padding:1.5rem; }
+        .project-visual { display:flex; min-height:160px; align-items:center; justify-content:center; padding-top:1rem; }
+        .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+        .reveal.is-visible { opacity:1; transform:translateY(0); }
+        @media(max-width:767px) {
+            .nav-menu { position:absolute; top:100%; left:0; right:0; display:flex; flex-direction:column; align-items:stretch; gap:.2rem; max-height:0; overflow:hidden; padding:0 1.25rem; border-bottom:1px solid transparent; background:rgba(255,255,255,.98); opacity:0; transition:max-height .25s ease, opacity .2s ease, padding .25s ease; }
+            .nav-menu.is-open { max-height:260px; padding-top:.75rem; padding-bottom:.75rem; border-bottom-color:#e5e5e5; opacity:1; }
+            .nav-link { width:100%; padding:.8rem 1rem; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            html { scroll-behavior:auto; }
+            *,*::before,*::after { transition-duration:.01ms !important; }
+            .reveal { opacity:1; transform:none; }
+        }
+    </style>
+    <script src="script.js" defer></script>
+</head>
+<body class="min-h-screen bg-white font-sans text-ink antialiased">
+    <header class="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/90 backdrop-blur-xl">
+        <nav class="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8" aria-label="Main navigation">
+            <a href="index.html" class="text-xl font-extrabold tracking-tight text-ink">SAMUEL<span class="text-accent">.</span></a>
+            <button class="menu-toggle inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-ink transition hover:bg-neutral-100 md:hidden" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu">
+                <span class="flex w-5 flex-col gap-1.5" aria-hidden="true"><span class="h-0.5 w-5 rounded bg-current"></span><span class="h-0.5 w-5 rounded bg-current"></span></span>
+            </button>
+            <div id="primary-menu" class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </nav>
+    </header>
+    <main class="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+        <section class="reveal mx-auto max-w-2xl rounded-3xl border border-neutral-200 p-8 text-center shadow-xl shadow-neutral-200/40 sm:p-12">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-accent">Get in touch</p>
+            <h1 class="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Contact</h1>
+            <p class="mt-5 text-base leading-8 text-neutral-600">Connect with me through LinkedIn.</p>
+            <a class="mt-8 inline-flex rounded-full bg-ink px-7 py-3 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-accent" href="https://www.linkedin.com/in/samuel-boateng-4b6738392?trk=contact-info" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+        </section>
+    </main>
+    <footer class="border-t border-neutral-200 py-7 text-center text-xs text-neutral-400">SAMUEL KWADJO BOATENG</footer>
+</body>
+</html>
